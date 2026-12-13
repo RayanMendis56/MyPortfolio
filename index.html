@@ -1,397 +1,381 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Portfolio Website</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="Rayan Mendis — IT undergraduate at Curtin University, full-stack developer and agentic AI enthusiast.">
+  <script>
+    try {
+      if (localStorage.getItem("rayan-portfolio-theme") === "light") {
+        document.documentElement.dataset.theme = "light";
+      }
+    } catch (error) {
+      console.warn("The saved color theme could not be restored.", error);
+    }
+  </script>
+  <title>Rayan Mendis — Full-Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=Kaushan+Script&family=Montserrat:wght@500;600&family=Orbitron:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Main navigation">
+      <a class="wordmark" href="#home" aria-label="Rayan Mendis home">RM<span>.</span></a>
+      <button class="menu-button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+          <span class="theme-icon" aria-hidden="true">☼</span>
+          <span class="theme-label">LIGHT</span>
+        </button>
+        <a class="nav-cta" href="#contact">Let's connect <span>↗</span></a>
+      </div>
+    </nav>
+  </header>
 
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <div class="availability" data-reveal>
+          <span class="availability-pulse"></span>
+          <span>COLOMBO, SRI LANKA</span>
+          <span class="availability-divider">/</span>
+          <span>OPEN TO OPPORTUNITIES</span>
+        </div>
+        <p class="hero-intro" data-reveal>IT UNDERGRADUATE <span>·</span> ASPIRING FULL-STACK DEVELOPER</p>
+        <h1 data-reveal>Building useful<br>things with <span class="gradient-text">technology.</span></h1>
+        <p class="hero-description" data-reveal>
+          I'm <strong>Rayan Mendis</strong> — an IT undergraduate at Curtin University
+          Colombo, building a foundation in Java, Python, data structures and algorithms,
+          databases, enterprise applications, web technologies, networking, and cloud computing.
+        </p>
+        <div class="hero-actions" data-reveal>
+          <a class="button button-primary" href="#experience">Explore my profile <span>↓</span></a>
+          <a class="button button-secondary" href="mailto:rayanmendis02@gmail.com">Get in touch <span>↗</span></a>
+        </div>
+        <div class="hero-meta" data-reveal>
+          <a href="https://github.com/RayanMendis56" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.5 2.13 3.92 1.53.1-.72.4-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.16-2.99-.12-.28-.5-1.42.11-2.95 0 0 .95-.3 3.08 1.14a10.7 10.7 0 0 1 5.6 0c2.13-1.44 3.08-1.14 3.08-1.14.61 1.53.23 2.67.11 2.95.72.78 1.16 1.77 1.16 2.99 0 4.29-2.62 5.23-5.11 5.51.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
+            <span>GITHUB</span>
+          </a>
+          <a href="https://www.linkedin.com/in/rayan-mendis" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.47-.9 1.63-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.44c.98 0 1.79-.77 1.79-1.72V1.72C24 .77 23.19 0 22.21 0Z"/></svg>
+            <span>LINKEDIN</span>
+          </a>
+        </div>
+      </div>
 
-        <link rel="stylesheet" href="assets/css/style.css">
-    </head>
-    <body id="top">
-        
-        <!--NAVBAR-->
-        <nav class="nav-bar">
-            <div class="left">
-                <a href="/">&lt;Portfolio/&gt;</a>
+      <div class="hero-art" aria-label="Animated 3D abstract technology sculpture">
+        <div class="orbital orbital-one"></div>
+        <div class="orbital orbital-two"></div>
+        <div class="orbital orbital-three"></div>
+        <div class="fallback-orb" aria-hidden="true"></div>
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="art-label art-label-top"><span class="label-mark">01</span> BUILD / ITERATE</div>
+        <div class="art-label art-label-bottom">IDEAS INTO APPLICATIONS <span>✳</span></div>
+        <div class="floating-chip chip-one">DEVOPS</div>
+        <div class="floating-chip chip-two">FULL-STACK</div>
+        <div class="floating-chip chip-three">AI + SOFTWARE</div>
+      </div>
+      <a class="scroll-hint" href="#about"><span></span> SCROLL TO EXPLORE</a>
+      <div class="hero-index">PORTFOLIO <span>—</span> 2026</div>
+    </section>
+
+    <section class="about section-wrap" id="about">
+      <div class="section-shell about-layout">
+        <div class="section-aside" data-reveal>
+          <span class="section-number">01</span>
+          <span class="section-label">A LITTLE ABOUT ME</span>
+        </div>
+        <div class="about-main" data-reveal>
+          <h2>Curiosity drives the build.<br><span class="muted-heading">Craft makes it matter.</span></h2>
+          <div class="about-content">
+            <div class="about-copy">
+              <p class="about-lead">
+                I'm an IT undergraduate at Curtin University Colombo with a strong interest in
+                software engineering and application development.
+              </p>
+              <p class="about-body">
+                My foundation spans Java, Python, React.js and Spring Boot, with hands-on
+                experience developing REST APIs and enterprise applications. I like
+                transforming ideas into practical software and sharpening my problem-solving
+                and system-design skills through academic and personal projects.
+              </p>
+              <p class="about-body">
+                Alongside development, I've built a grounding in cloud and infrastructure
+                through AWS Academy and Red Hat training. I'm focused on creating reliable,
+                user-focused systems and keep making room to learn, experiment and collaborate.
+              </p>
+              <div class="about-tags">
+                <span>PROBLEM SOLVING</span><span>APPLICATION DEVELOPMENT</span><span>CONTINUOUS LEARNING</span>
+              </div>
             </div>
+            <img class="about-portrait" src="assets/images/newpic.png" alt="Portrait of Rayan Mendis" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div class="right">
+    <section class="experience section-wrap" id="experience">
+      <div class="section-shell">
+        <div class="section-heading" data-reveal>
+          <div class="section-aside"><span class="section-number">02</span><span class="section-label">WHERE I'M GROWING</span></div>
+          <h2>Experience<span class="heading-dot">.</span></h2>
+        </div>
+        <article class="experience-card" data-reveal>
+          <div class="experience-date"><span class="date-indicator"></span> NOV 2026 — PRESENT</div>
+          <div class="experience-details">
+            <p class="company-name"><img src="assets/images/career141-logo.png" alt="" loading="lazy" decoding="async"> CAREER141 <span>· COLOMBO, SRI LANKA</span></p>
+            <h3>Intern Full Stack Developer</h3>
+            <p>Contributing to the backend and frontend development of an operations system used by Career141's Talent Acquisition (TA) team for daily operations.</p>
+          </div>
+          <div class="experience-type">INTERNSHIP <span>↗</span></div>
+        </article>
+        <div class="experience-note" data-reveal><span>↳</span> Learning by shipping, collaborating, and improving every day.</div>
+      </div>
+    </section>
 
-            <a href="https://github.com/RayanMendis56" target="_blank">
-                <i class="fa-brands fa-github"></i>
-                <span>Github</span>
-            </a>
+    <section class="education section-wrap" id="education">
+      <div class="section-shell">
+        <div class="section-heading" data-reveal>
+          <div class="section-aside"><span class="section-number">03</span><span class="section-label">LEARNING PATH</span></div>
+          <h2>Education<span class="heading-dot">.</span></h2>
+        </div>
+        <div class="education-list">
+          <article class="education-item" data-reveal>
+            <span class="education-date">JUL 2024 — PRESENT</span>
+            <div class="education-copy"><h3>Curtin University Colombo</h3><p>Bachelor of Information Technology (Undergraduate)</p></div>
+            <img class="education-logo" src="assets/images/uni-logo.jpeg" alt="Curtin University logo" loading="lazy" decoding="async">
+          </article>
+          <article class="education-item" data-reveal>
+            <span class="education-date">JUN 2025 — JUL 2026</span>
+            <div class="education-copy"><h3>Institute of Computer Engineering Technology <span>(iCET)</span></h3><p>iCM118 · Software Engineering Programme</p></div>
+            <img class="education-logo education-logo-wide" src="assets/images/icet.png" alt="iCET logo" loading="lazy" decoding="async">
+          </article>
+          <article class="education-item" data-reveal>
+            <span class="education-date">2013 — 2022</span>
+            <div class="education-copy"><h3>Dharmasoka College — Ambalangoda</h3><p>Biological Science stream</p></div>
+            <img class="education-logo" src="assets/images/school-logo.jpeg" alt="Dharmasoka College logo" loading="lazy" decoding="async">
+          </article>
+        </div>
+      </div>
+    </section>
 
-            <a href="https://www.linkedin.com/in/rayan-mendis/" target="_blank">
-                <i class="fa-brands fa-linkedin"></i>
-                <span>LinkedIn</span>
-            </a>
+    <section class="capabilities section-wrap" id="capabilities">
+      <div class="section-shell">
+        <div class="section-heading" data-reveal>
+          <div class="section-aside"><span class="section-number">04</span><span class="section-label">WHAT I LIKE TO BUILD</span></div>
+          <h2>From idea to<br><span class="muted-heading">working software.</span></h2>
+        </div>
+        <div class="capability-grid">
+          <article class="capability-card" data-reveal>
+            <span class="capability-index">01 / PRODUCT</span>
+            <div class="capability-icon">↗</div>
+            <h3>Full-stack applications</h3>
+            <p>Thoughtful interfaces backed by dependable services, APIs, and data flows.</p>
+            <div class="capability-line"></div>
+          </article>
+          <article class="capability-card" data-reveal>
+            <span class="capability-index">02 / SYSTEMS</span>
+            <div class="capability-icon">{ }</div>
+            <h3>Enterprise software</h3>
+            <p>Maintainable application architecture, practical integrations, and reliable features.</p>
+            <div class="capability-line"></div>
+          </article>
+          <article class="capability-card" data-reveal>
+            <span class="capability-index">03 / EMERGING TECH</span>
+            <div class="capability-icon">✳</div>
+            <h3>Agentic AI</h3>
+            <p>Exploring agent-driven development and ways to make software more useful.</p>
+            <div class="capability-line"></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-            <a href="mailto:rayanmendis02@gmail.com">
-                <i class="fa-regular fa-envelope"></i>
-                <span>Email</span>
-            </a>
+    <section class="toolkit section-wrap" id="skills">
+      <div class="section-shell toolkit-layout">
+        <div class="toolkit-intro" data-reveal>
+          <div class="section-aside"><span class="section-number">05</span><span class="section-label">MY SKILLS</span></div>
+          <h2>Skills<span class="heading-dot">.</span></h2>
+          <p>A mix of technical knowledge and the strengths I bring to collaborative work.</p>
+        </div>
+        <div class="toolkit-content">
+          <div class="skills-panel technical-skills" data-reveal>
+            <div class="skills-panel-heading"><span>01</span><h3>TECHNICAL SKILLS</h3></div>
+            <div class="technical-skill-groups">
+              <div class="skill-group">
+                <h3>LANGUAGES</h3>
+                <div class="skill-list">
+                  <span><img src="assets/images/typescript.png" alt="" loading="lazy" decoding="async">TypeScript</span>
+                  <span><img src="assets/images/java-logo.png" alt="" loading="lazy" decoding="async">Java</span>
+                  <span><img src="assets/images/python-logo.png" alt="" loading="lazy" decoding="async">Python</span>
+                  <span><img src="assets/images/javascript-logo.webp" alt="" loading="lazy" decoding="async">JavaScript</span>
+                  <span><img src="assets/images/C-logo.png" alt="" loading="lazy" decoding="async">C</span>
+                  <span><img src="assets/images/kotlin.png" alt="" loading="lazy" decoding="async">Kotlin</span>
+                </div>
+              </div>
+              <div class="skill-group">
+                <h3>WEB &amp; FRAMEWORKS</h3>
+                <div class="skill-list">
+                  <span><img src="assets/images/react-logo.png" alt="" loading="lazy" decoding="async">React.js</span>
+                  <span><img src="assets/images/next-logo.jpeg" alt="" loading="lazy" decoding="async">Next.js</span>
+                  <span><img src="assets/images/springboot-icon.png" alt="" loading="lazy" decoding="async">Spring Boot</span>
+                  <span><img src="assets/images/node-logo.png" alt="" loading="lazy" decoding="async">Node.js</span>
+                  <span><img src="assets/images/html-logo.webp" alt="" loading="lazy" decoding="async">HTML</span>
+                  <span><img src="assets/images/css-logo.webp" alt="" loading="lazy" decoding="async">CSS</span>
+                  <span>Full-Stack Development</span>
+                  <span>REST APIs</span>
+                </div>
+              </div>
+              <div class="skill-group">
+                <h3>DATABASES</h3>
+                <div class="skill-list">
+                  <span><img src="assets/images/mysql-logo.png" alt="" loading="lazy" decoding="async">MySQL</span>
+                  <span><img src="assets/images/mongo-logo.png" alt="" loading="lazy" decoding="async">MongoDB</span>
+                  <span><img src="assets/images/posgres.png" alt="" loading="lazy" decoding="async">PostgreSQL</span>
+                  <span><img src="assets/images/redis_logo.png" alt="" loading="lazy" decoding="async">Redis</span>
+                </div>
+              </div>
+              <div class="skill-group">
+                <h3>DEVOPS &amp; CLOUD</h3>
+                <div class="skill-list">
+                  <span><img src="assets/images/git-logo.png" alt="" loading="lazy" decoding="async">Git</span>
+                  <span><img src="assets/images/githubactions.png" alt="" loading="lazy" decoding="async">GitHub Actions</span>
+                  <span><img src="assets/images/docker-logo.png" alt="" loading="lazy" decoding="async">Docker</span>
+                  <span><img src="assets/images/kubernetes-logo.png" alt="" loading="lazy" decoding="async">Kubernetes</span>
+                  <span><img src="assets/images/terraform-logo.png" alt="" loading="lazy" decoding="async">Terraform</span>
+                  <span><img src="assets/images/aws-logo.png" alt="" loading="lazy" decoding="async">AWS</span>
+                  <span><img src="assets/images/redhat.png" alt="" loading="lazy" decoding="async">Red Hat Linux</span>
+                </div>
+              </div>
+              <div class="skill-group">
+                <h3>AI &amp; EMERGING TECH</h3>
+                <div class="skill-list">
+                  <span>Agentic AI Development</span>
+                </div>
+              </div>
             </div>
-        </nav>
-
-        <main>
-            <!--SECTION 1:HERO-->
-            <section class="hero-section">
-                <div class="text">
-                    <h2>Hi, I'm Rayan Mendis</h2>
-                    <h4>IT Student at Curtin University Colombo | Aspiring Full-Stack Developer</h4>
-                    <p>
-                        Building strong foundations in Java, Python, DSA, Databases, Enterprise Applications, Web Technologies, Networking, and Cloud computing.</p>
-
-                    <div class="links">
-                    <a href="#education">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                    <span>Education</span>
-                    </a>
-
-                    <a href="#experience">
-                    <i class="fa-solid fa-briefcase"></i>
-                    <span>Experience</span>
-                    </a>
-
-                    <a href="#skills">
-                    <i class="fa-solid fa-code"></i>
-                    <span>Skills</span>
-                    </a>
-
-                    <a href="#projects">
-                    <i class="fa-solid fa-pen"></i>
-                    <span>Projects</span>
-                    </a>
-
-                    <a href="#certifications">
-                    <i class="fa-solid fa-certificate"></i>
-                    <span>Certifications</span>
-                    </a>
-
-                    <a href="#contact">
-                    <i class="fa-solid fa-envelope"></i>
-                    <span>Contact</span>
-                    </a>
-
-                    
-                    </div>
-                </div>
-
-                <div class="headshot">
-                    <img src="assets/images/newpic.png" alt="Rayan_Mendis_headshot">
-                </div>
-            </section>
-
-
-            <!--SECTION 2:EDUCATION-->
-            <section id="education" class="education-section">
-                <h2>Education</h2>
-                <div class="education-list">
-                    <article class="education-card">
-                        <img src="assets/images/uni-logo.jpeg" alt="Curtin University logo">
-                        <div class="education-details">
-                            <h3>Curtin University Colombo</h3>
-                            <p>Bachelor of Information Technology(UG)</p>
-                            <p>July 2024 - present</p>
-                        </div>
-                    </article>
-                    <article class="education-card">
-                        <img src="assets/images/school-logo.jpeg" alt="School logo">
-                        <div class="education-details">
-                            <h3>Dharmasoka College - Ambalangoda</h3>
-                            <p>Biological science stream</p>
-                            <p>2013-2022</p>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!--SECTION 3:EXPERIENCE-->
-            <section id="experience" class="experience-section">
-                <h2>Experience</h2>
-                <article class="experience-card">
-                    <h3>Intern Full Stack Developer</h3>
-                    <div class="experience-content">
-                        <div class="experience-logo-placeholder"><img src="assets/images/career141-logo.png" alt="Career141 logo"></div>
-                        <div class="experience-details">
-                            <p class="experience-meta">Career141 &middot; Colombo</p>
-                            <p class="experience-date">November 2026 &ndash; Present</p>
-                            <p>Contributing to the backend and frontend development of an operations system used by the company's Talent Acquisition (TA) team for daily operations.</p>
-                        </div>
-                    </div>
-                </article>
-            </section>
-
-            <!--SECTION 4:SKILLS-->
-            <section id="skills" class="skills-section">
-                <h2>Technical Skills</h2>
-                <div class="text">
-                    My technical skill set spans software development, system design, and infrastructure fundamentals. I work with Java and Python for application development, apply Data Structures & Algorithms for problem-solving, and use database technologies to build data-driven systems. I also passionate about enterprise application development, web technologies, networking concepts, and cloud computing, allowing me to approach solutions from both development and deployment perspectives.
-                </div>
-
-                <div class="cells">
-                    <div class="cell">
-                        <img src="assets/images/html-logo.webp" alt="HTML logo">
-                        <span>HTML</span>
-                    </div>
-                
-                    <div class="cell">
-                         <img src="assets/images/css-logo.webp" alt="CSS logo">
-                        <span>CSS</span>
-                    </div>
-                
-                    <div class="cell">
-                        <img src="assets/images/javascript-logo.webp" alt="JavaScript logo">
-                        <span>JavaScript</span>
-                    </div>
-                
-                    <div class="cell">
-                        <img src="assets/images/java-logo.png" alt="Java logo">
-                        <span>Java</span>
-                    </div>
-    
-                
-                    <div class="cell">
-                        <img src="assets/images/python-logo.png" alt="Python logo">
-                        <span>Python</span>
-                    </div>
-                    
-                    <div class="cell">
-                        <img src="assets/images/C-logo.png" alt="C logo">
-                        <span>C language</span>
-                    </div>
-
-                    <div class="cell">
-                        <img src="assets/images/react-logo.png" alt="React logo">
-                        <span>React</span>
-                    </div>
-
-                    <div class="cell">
-                        <img src="assets/images/next-logo.jpeg" alt="Node logo">
-                        <span>Next.js</span>
-                    </div>
-
-                    <div class="cell">
-                        <img src="assets/images/springboot-icon.png" alt="Spring Boot logo">
-                        <span>Spring Boot</span>
-                    </div>
-                    
-                    <div class="cell">
-                        <img src="assets/images/mysql-logo.png" alt="Mysql logo">
-                        <span>Mysql</span>
-                    </div>
-
-                    <div class="cell">
-                        <img src="assets/images/mongo-logo.png" alt="MongoDB logo">
-                        <span>MongoDB</span>
-                    </div>
-
-                    <div class="cell">
-                        <img src="assets/images/kotlin.png" alt="Kotlin logo">
-                        <span>Kotlin</span>
-                    </div>
-
-                    <div class="cell">
-                        <img src="assets/images/git-logo.png" alt="Git logo">
-                        <span>Git</span>
-                    </div>
-
-                    <div class="cell">
-                        <img src="assets/images/aws-logo.png" alt="AWS logo">
-                        <span>AWS</span>
-                    </div>
-
-                    <div class="cell">
-                        <img src="assets/images/githubactions.png" alt="githubactions logo">
-                        <span>Github Actions</span>
-                    </div>
-
-                    <div class="cell">
-                        <img src="assets/images/docker-logo.png" alt="Docker logo">
-                        <span>Docker</span>
-                    </div>
-
-                    <div class="cell">
-                        <img src="assets/images/kubernetes-logo.png" alt="Kubernetes logo">
-                        <span>Kubernetes</span>
-                    </div>
-
-                    <div class="cell">
-                        <img src="assets/images/terraform-logo.png" alt="Terraform logo">
-                        <span>Terraform</span>
-                    </div>
-                    
-                </div>
-            </section>
-
-            <!--SECTION 5:PROJECTS-->
-            <section id="projects" class="projects-section">
-                <h2>Projects</h2>
-                <div class="project-track" role="region" aria-label="Project gallery" tabindex="0">
-                    <article class="project-card">
-                        <span class="project-number">PROJECT 01</span>
-                        <h3>Oscar Database Management System</h3>
-                        <p>A Python and MySQL database system using authentic Academy Awards data. It features a menu-driven interface to explore Oscar history through custom SQL queries, views, stored procedures, and full CRUD operations.</p>
-                        <span class="project-tech">MySQL,Python</span>
-                        <a class="project-link" href="https://github.com/RayanMendis56/oscars-database-system.git" target="_blank" rel="noopener noreferrer">
-                            <i class="fa-brands fa-github" aria-hidden="true"></i>
-                            GitHub repo link
-                        </a>
-                    </article>
-                    <article class="project-card">
-                        <span class="project-number">PROJECT 02</span>
-                        <h3>Zipride Dispatch System</h3>
-                        <p>Designed and implemented a backend ZipRide Dispatch System using data structures and algorithms including Graph, Hash Table, Heap, and Sorting.</p>
-                        <span class="project-tech">Python,Numpy</span>
-                        <a class="project-link" href="https://github.com/RayanMendis56/Zipride_DispatchSystem.git" target="_blank" rel="noopener noreferrer">
-                            <i class="fa-brands fa-github" aria-hidden="true"></i>
-                            GitHub repo link
-                        </a>
-                    </article>
-                    <article class="project-card">
-                        <span class="project-number">PROJECT 03</span>
-                        <h3>Weather-Application</h3>
-                        <p>A simple and responsive weather application built with HTML, CSS, and JavaScript that allows users to search for a city and view its current weather information using the OpenWeather API.</p>
-                        <span class="project-tech">HTML,CSS,JavaScript</span>
-                        <a class="project-link" href="https://github.com/RayanMendis56/Weather-Application.git" target="_blank" rel="noopener noreferrer">
-                            <i class="fa-brands fa-github" aria-hidden="true"></i>
-                            GitHub repo link
-                        </a>
-                    </article>
-                    <article class="project-card">
-                        <span class="project-number">PROJECT 04</span>
-                        <h3>Quiz App</h3>
-                        <p>A full-stack Quiz Web Application built using a Spring Boot REST API (layered architecture) and a React frontend, featuring dynamic category selection, and secure server-side score calculation.</p>
-                        <span class="project-tech">Java,SpringBoot,ReactJS</span>
-                        <a class="project-link" href="https://github.com/RayanMendis56/Quiz-App.git" target="_blank" rel="noopener noreferrer">
-                            <i class="fa-brands fa-github" aria-hidden="true"></i>
-                            GitHub repo link
-                        </a>
-                    </article>
-                </div>
-            </section>
-
-            <!--SECTION 6:CERTIFICATIONS-->
-            <section id="certifications" class="certifications-section">
-                <h2>Certifications & Badges</h2>
-                <div class="certification-track" role="region" aria-label="Certification gallery" tabindex="0">
-                    <article class="certification-card">
-                        <span class="certification-number">CERTIFICATE 01</span>
-                        <h3>The Complete C Language Course</h3>
-                        <p class="certification-issuer">Issued by: <span>Udemy</span></p>
-                        <div class="certification-image-placeholder"><img src="assets/images/udemy.png" alt="Udemy certificate"></div>
-                        <p>2025 C Programming Bootcamp - The Complete C Language Course.</p>
-                        <a class="project-link" href="https://www.udemy.com/certificate/UC-e26ded5e-3944-4ba7-9c76-6bace0d503ad/?utm_campaign=email&utm_medium=email&utm_source=sendgrid.com" target="_blank" rel="noopener noreferrer">Show credential</a>
-                    </article>
-                    <article class="certification-card">
-                        <span class="certification-number">CERTIFICATE 02</span>
-                        <h3>OCI Foundations Associate</h3>
-                        <p class="certification-issuer">Issued by: <span>Oracle</span></p>
-                        <div class="certification-image-placeholder"><img src="assets/images/oracle.jpeg" alt="Oracle certificate"></div>
-                        <p>Oracle Cloud Infrastructure Foundations Associate certificate is about fundamentals about oracle cloud.</p>
-                        <a class="project-link" href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=1B2C12979941B268E005A1E32B0222835701B40BF0AFEEABC43753AEF27FCF30" target="_blank" rel="noopener noreferrer">Show credential</a>
-                    </article>
-                    <article class="certification-card">
-                        <span class="certification-number">CERTIFICATE 03</span>
-                        <h3>Networking Basics</h3>
-                        <p class="certification-issuer">Issued by: <span>Cisco</span></p>
-                        <div class="certification-image-placeholder"><img src="assets/images/cisco.png" alt="Cisco certificate"></div>
-                        <p>About basic concepts about computer networking.</p>
-                        <a class="project-link" href="https://www.credly.com/badges/48ddcf85-9094-4dc8-ab7a-24d01f1cbe1d/public_url" target="_blank" rel="noopener noreferrer">Show credential</a>
-                    </article>
-                    <article class="certification-card">
-                        <span class="certification-number">CERTIFICATE 04</span>
-                        <h3>Introduction to IoT and Digital Transformation</h3>
-                        <p class="certification-issuer">Issued by: <span>cisco</span></p>
-                        <div class="certification-image-placeholder"><img src="assets/images/cisco.png" alt="Cisco certificate"></div>
-                        <p>Introductory course about IoT and Digital Transformation.</p>
-                        <a class="project-link" href="https://www.credly.com/badges/77e5d3ff-e7eb-4c73-9af0-056135101eaa/public_url" target="_blank" rel="noopener noreferrer">Show credential</a>
-                    </article>
-                    <article class="certification-card">
-                        <span class="certification-number">CERTIFICATE 05</span>
-                        <h3>SQL(Basic) Certificate</h3>
-                        <p class="certification-issuer">Issued by: <span>HackerRank</span></p>
-                        <div class="certification-image-placeholder"><img src="assets/images/hackerRank.png" alt="HackerRank certificate"></div>
-                        <p>SQL(Basic) Certificate by HackerRank.</p>
-                        <a class="project-link" href="https://www.hackerrank.com/certificates/iframe/7147d50a01d4" target="_blank" rel="noopener noreferrer">Show credential</a>
-                    </article>
-                    <article class="certification-card">
-                        <span class="certification-number">CERTIFICATE 06</span>
-                        <h3>Problem Solving(Basic) Certificate</h3>
-                        <p class="certification-issuer">Issued by: <span>HackerRank</span></p>
-                        <div class="certification-image-placeholder"><img src="assets/images/hackerRank.png" alt="HackerRank certificate"></div>
-                        <p>Problem Solving(Basic) Certificate by HackerRank.</p>
-                        <a class="project-link" href="https://www.hackerrank.com/certificates/iframe/f048c1d2f3e8" target="_blank" rel="noopener noreferrer">Show credential</a>
-                    </article>
-                    <article class="certification-card">
-                        <span class="certification-number">CERTIFICATE 07</span>
-                        <h3>CSS and JavaScript Complete Course For Beginners</h3>
-                        <p class="certification-issuer">Issued by: <span>Udemy</span></p>
-                        <div class="certification-image-placeholder"><img src="assets/images/udemy.png" alt="Udemy certificate"></div>
-                        <p>CSS and JavaScript Complete Course For Beginners by udemy.</p>
-                        <a class="project-link" href="https://www.udemy.com/certificate/UC-2f0e9e21-93f3-423a-9b84-e03b605f1781/" target="_blank" rel="noopener noreferrer">Show credential</a>
-                    </article>
-                    <article class="certification-card">
-                        <span class="certification-number">CERTIFICATE 08</span>
-                        <h3>AWS Academy Cloud Foundations</h3>
-                        <p class="certification-issuer">Issued by: <span>AWS</span></p>
-                        <div class="certification-image-placeholder"><img src="assets/images/aws-logo.png" alt="AWS certificate"></div>
-                        <p>Fundamental course about Amazon Web Service.</p>
-                        <a class="project-link" href="https://www.credly.com/badges/b3786287-5ad4-4a7c-a921-ffd9313d6f02/linked_in_profile" target="_blank" rel="noopener noreferrer">Show credential</a>
-                    </article>
-                    <article class="certification-card">
-                        <span class="certification-number">CERTIFICATE 09</span>
-                        <h3>Red Hat System Administration II</h3>
-                        <p class="certification-issuer">Issued by: <span>RedHat</span></p>
-                        <div class="certification-image-placeholder"><img src="assets/images/redhat.png" alt="Red Hat certificate"></div>
-                        <p>Linux Administration course by Redhat.</p>
-                    </article>
-                    <article class="certification-card">
-                        <span class="certification-number">CERTIFICATE 10</span>
-                        <h3>Red Hat System Administration I</h3>
-                        <p class="certification-issuer">Issued by: <span>RedHat</span></p>
-                        <div class="certification-image-placeholder"><img src="assets/images/redhat.png" alt="Red Hat certificate"></div>
-                        <p>Linux Administration course by Redhat.</p>
-                    </article>
-                </div>
-            </section>
-
-            <!--SECTION 7:CONTACT-->
-            <section id="contact" class="contact-section">
-                <h2>Contact</h2>
-                <div class="group">
-                <div class="text">
-                     I am currently available for new projects or interships. If you have a questions,invitations or just want to say hi, I’ll do my best to get back to you within 24 hours.
-                </div>
-                <form>
-                    <label for="name">Name</label>
-                    <input type="text" id="name">
-
-                    <label for="email">Email</label>
-                    <input type="text" id="email">
-
-                    <label for="message">Message</label>
-                    <textarea id="message" cols="30" rows="15"></textarea>
-
-                    <button type="submit">Send Message</button>
-                </form>
-                </div>
-            </section>
-        </main>
-        <footer class="site-footer">
-            <div class="footer-content">
-                <p>&copy; <span id="copyright-year">2026</span> Rayan Mendis. Thanks for visiting.</p>
-                <a class="back-to-top" href="#top" aria-label="Back to top">
-                    Back to top
-                    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
-                </a>
+          </div>
+          <div class="skills-panel soft-skills" data-reveal>
+            <div class="skills-panel-heading"><span>02</span><h3>SOFT SKILLS</h3></div>
+            <div class="soft-skill-grid">
+              <article class="soft-skill-card"><span>01</span><h4>Problem solving</h4></article>
+              <article class="soft-skill-card"><span>02</span><h4>Languages</h4><p>Sinhala / English</p></article>
+              <article class="soft-skill-card"><span>03</span><h4>Team player</h4></article>
+              <article class="soft-skill-card"><span>04</span><h4>Good communication</h4></article>
             </div>
-        </footer>
-        <script src="assets/javascript/app.js"></script>
-    </body>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects section-wrap" id="projects">
+      <div class="section-shell">
+        <div class="section-heading" data-reveal>
+          <div class="section-aside"><span class="section-number">06</span><span class="section-label">SELECTED WORK</span></div>
+          <h2>Projects<span class="heading-dot">.</span></h2>
+        </div>
+        <div class="project-grid">
+          <article class="project-card" data-reveal>
+            <div class="project-card-top"><span class="project-index">PROJECT 01</span><span class="project-mark" aria-hidden="true">{ }</span></div>
+            <h3>Oscar Database Management System</h3>
+            <p>A Python and MySQL database built around Academy Awards data. Explore Oscar history through a menu-driven interface with custom SQL queries, views, stored procedures, and full CRUD operations.</p>
+            <div class="project-tech-list"><span>Python</span><span>MySQL</span></div>
+            <a class="project-link" href="https://github.com/RayanMendis56/oscars-database-system.git" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card" data-reveal>
+            <div class="project-card-top"><span class="project-index">PROJECT 02</span><span class="project-mark" aria-hidden="true">↗</span></div>
+            <h3>Zipride Dispatch System</h3>
+            <p>A backend dispatch system designed around data structures and algorithms, including graphs, hash tables, heaps, and sorting.</p>
+            <div class="project-tech-list"><span>Python</span><span>NumPy</span><span>Data structures</span></div>
+            <a class="project-link" href="https://github.com/RayanMendis56/Zipride_DispatchSystem.git" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card" data-reveal>
+            <div class="project-card-top"><span class="project-index">PROJECT 03</span><span class="project-mark" aria-hidden="true">☼</span></div>
+            <h3>Weather Application</h3>
+            <p>A simple, responsive weather application built with HTML, CSS, and JavaScript. Search for a city to view its current weather using the OpenWeather API.</p>
+            <div class="project-tech-list"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            <a class="project-link" href="https://github.com/RayanMendis56/Weather-Application.git" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card" data-reveal>
+            <div class="project-card-top"><span class="project-index">PROJECT 04</span><span class="project-mark" aria-hidden="true">?</span></div>
+            <h3>Quiz App</h3>
+            <p>A full-stack quiz web application with a layered Spring Boot REST API and React frontend, featuring dynamic category selection and secure server-side score calculation.</p>
+            <div class="project-tech-list"><span>Java</span><span>Spring Boot</span><span>React</span></div>
+            <a class="project-link" href="https://github.com/RayanMendis56/Quiz-App.git" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="credentials section-wrap" id="certifications">
+      <div class="section-shell">
+        <div class="section-heading" data-reveal>
+          <div class="section-aside"><span class="section-number">07</span><span class="section-label">CERTIFICATIONS</span></div>
+          <h2>Always learning<span class="heading-dot">.</span></h2>
+        </div>
+        <div class="credential-grid">
+          <article class="credential-card" data-reveal><span class="credential-symbol"><img src="assets/images/udemy.png" alt="" loading="lazy" decoding="async"></span><div><h3>The Complete C Language Course</h3><p>Udemy · 2025 C Programming Bootcamp</p></div><a class="credential-arrow" href="https://www.udemy.com/certificate/UC-e26ded5e-3944-4ba7-9c76-6bace0d503ad/" target="_blank" rel="noopener noreferrer" aria-label="View The Complete C Language Course credential">↗</a></article>
+          <article class="credential-card" data-reveal><span class="credential-symbol"><img src="assets/images/oracle.jpeg" alt="" loading="lazy" decoding="async"></span><div><h3>OCI Foundations Associate</h3><p>Oracle Cloud Infrastructure</p></div><a class="credential-arrow" href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=1B2C12979941B268E005A1E32B0222835701B40BF0AFEEABC43753AEF27FCF30" target="_blank" rel="noopener noreferrer" aria-label="View OCI Foundations Associate credential">↗</a></article>
+          <article class="credential-card" data-reveal><span class="credential-symbol"><img src="assets/images/cisco.png" alt="" loading="lazy" decoding="async"></span><div><h3>Networking Basics</h3><p>Cisco · Computer networking fundamentals</p></div><a class="credential-arrow" href="https://www.credly.com/badges/48ddcf85-9094-4dc8-ab7a-24d01f1cbe1d/public_url" target="_blank" rel="noopener noreferrer" aria-label="View Networking Basics credential">↗</a></article>
+          <article class="credential-card" data-reveal><span class="credential-symbol"><img src="assets/images/cisco.png" alt="" loading="lazy" decoding="async"></span><div><h3>Introduction to IoT and Digital Transformation</h3><p>Cisco · Internet of Things</p></div><a class="credential-arrow" href="https://www.credly.com/badges/77e5d3ff-e7eb-4c73-9af0-056135101eaa/public_url" target="_blank" rel="noopener noreferrer" aria-label="View Introduction to IoT and Digital Transformation credential">↗</a></article>
+          <article class="credential-card" data-reveal><span class="credential-symbol"><img src="assets/images/hackerRank.png" alt="" loading="lazy" decoding="async"></span><div><h3>SQL (Basic)</h3><p>HackerRank certificate</p></div><a class="credential-arrow" href="https://www.hackerrank.com/certificates/iframe/7147d50a01d4" target="_blank" rel="noopener noreferrer" aria-label="View SQL Basic credential">↗</a></article>
+          <article class="credential-card" data-reveal><span class="credential-symbol"><img src="assets/images/hackerRank.png" alt="" loading="lazy" decoding="async"></span><div><h3>Problem Solving (Basic)</h3><p>HackerRank certificate</p></div><a class="credential-arrow" href="https://www.hackerrank.com/certificates/iframe/f048c1d2f3e8" target="_blank" rel="noopener noreferrer" aria-label="View Problem Solving Basic credential">↗</a></article>
+          <article class="credential-card" data-reveal><span class="credential-symbol"><img src="assets/images/udemy.png" alt="" loading="lazy" decoding="async"></span><div><h3>CSS and JavaScript Complete Course for Beginners</h3><p>Udemy</p></div><a class="credential-arrow" href="https://www.udemy.com/certificate/UC-2f0e9e21-93f3-423a-9b84-e03b605f1781/" target="_blank" rel="noopener noreferrer" aria-label="View CSS and JavaScript course credential">↗</a></article>
+          <article class="credential-card" data-reveal><span class="credential-symbol"><img src="assets/images/aws-logo.png" alt="" loading="lazy" decoding="async"></span><div><h3>AWS Academy Cloud Foundations</h3><p>AWS · Cloud fundamentals</p></div><a class="credential-arrow" href="https://www.credly.com/badges/b3786287-5ad4-4a7c-a921-ffd9313d6f02/linked_in_profile" target="_blank" rel="noopener noreferrer" aria-label="View AWS Academy Cloud Foundations credential">↗</a></article>
+          <article class="credential-card" data-reveal><span class="credential-symbol"><img src="assets/images/redhat.png" alt="" loading="lazy" decoding="async"></span><div><h3>Red Hat System Administration II</h3><p>Red Hat · Linux administration</p></div><span class="credential-arrow" aria-hidden="true">↗</span></article>
+          <article class="credential-card" data-reveal><span class="credential-symbol"><img src="assets/images/redhat.png" alt="" loading="lazy" decoding="async"></span><div><h3>Red Hat System Administration I</h3><p>Red Hat · Linux administration</p></div><span class="credential-arrow" aria-hidden="true">↗</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section-wrap" id="contact">
+      <div class="contact-glow"></div>
+      <div class="section-shell contact-layout">
+        <div data-reveal>
+          <div class="section-aside"><span class="section-number">08</span><span class="section-label">HAVE SOMETHING IN MIND?</span></div>
+          <h2>Let's build<br><span class="gradient-text">what's next.</span></h2>
+        </div>
+        <div class="contact-details" data-reveal>
+          <p>Open to opportunities, collaborations, and conversations about software and technology.</p>
+          <a class="email-link" href="mailto:rayanmendis02@gmail.com">rayanmendis02@gmail.com <span>↗</span></a>
+          <div class="contact-socials">
+            <a href="https://www.linkedin.com/in/rayan-mendis" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
+            <a href="https://github.com/RayanMendis56" target="_blank" rel="noreferrer">GITHUB ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="section-shell footer-inner">
+      <a class="wordmark" href="#home">RM<span>.</span></a>
+      <p>© <span id="year"></span> Rayan Mendis <span class="footer-divider">/</span> MADE WITH INTENTION</p>
+      <a href="#home" class="back-top">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script type="module" src="three-scene.js"></script>
+</body>
 </html>

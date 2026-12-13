@@ -62,3 +62,24 @@ if (prefersReducedMotion || !("IntersectionObserver" in window)) {
 
   revealItems.forEach((item) => revealObserver.observe(item));
 }
+
+const scrollProgress = document.querySelector("#scroll-progress");
+if (scrollProgress) {
+  let scrollProgressFrame = 0;
+
+  const updateScrollProgress = () => {
+    if (scrollProgressFrame) return;
+    scrollProgressFrame = window.requestAnimationFrame(() => {
+      scrollProgressFrame = 0;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
+      const percentage = Math.round(progress * 100);
+      scrollProgress.style.setProperty("--scroll-progress", String(percentage));
+      scrollProgress.setAttribute("aria-valuenow", String(percentage));
+    });
+  };
+
+  window.addEventListener("scroll", updateScrollProgress, { passive: true });
+  window.addEventListener("resize", updateScrollProgress);
+  updateScrollProgress();
+}

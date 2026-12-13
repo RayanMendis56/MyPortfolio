@@ -108,7 +108,7 @@ button { font: inherit; }
 .availability { display: flex; align-items: center; gap: 10px; color: #b0c1c2; }
 .availability-pulse, .date-indicator { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 12px rgba(92,228,197,.8); }
 .availability-divider { color: #56696e; }
-.hero-intro { margin: 72px 0 18px; color: var(--teal); }
+.hero-intro { margin: 72px 0 18px; color: var(--teal); font-size: 20px; font-weight: 600; }
 .hero-intro span { padding: 0 5px; color: #587176; }
 .hero h1 {
   margin: 0;
@@ -133,8 +133,11 @@ button { font: inherit; }
 .hero .gradient-text { font-size: 1.08em; }
 .hero-description { max-width: 525px; margin: 25px 0 0; color: #9cabad; font-size: 15px; line-height: 1.85; }
 .hero-description strong { color: var(--text); font-weight: 600; }
+.hero-skills { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; max-width: 525px; margin: 14px 0 0; font-size: 14px; line-height: 1.6; }
+.hero-skills-label { color: var(--teal); font: 600 16px var(--mono); letter-spacing: .12em; }
+.hero-skills strong { color: var(--text); font-size: 16px; font-weight: 700; }
 .hero-actions { display: flex; gap: 12px; margin-top: 30px; }
-.button { min-height: 48px; display: inline-flex; align-items: center; gap: 24px; padding: 0 18px; border-radius: 3px; font-size: 11px; font-weight: 700; transition: .25s ease; }
+.button { min-height: 48px; display: inline-flex; align-items: center; gap: 24px; padding: 0 18px; border-radius: 3px; font-size: 17px; font-weight: 700; transition: .25s ease; }
 .button-primary { background: var(--teal); color: #09201e; }
 .button-primary:hover { background: #91f5dc; transform: translateY(-3px); box-shadow: 0 10px 28px rgba(92,228,197,.17); }
 .button-primary span { font-size: 16px; }
@@ -174,6 +177,7 @@ button { font: inherit; }
 .chip-one { top: 128px; left: 26px; }
 .chip-two { top: 200px; right: -2px; color: var(--teal); animation-delay: -1.7s; }
 .chip-three { bottom: 136px; right: 38px; color: #9eaaff; animation-delay: -3s; }
+.chip-four { bottom: 136px; left: 2px; color: var(--teal); animation-delay: -2.4s; }
 .scroll-hint { position: absolute; bottom: 32px; left: max(calc((100vw - var(--content)) / 2), 32px); display: flex; align-items: center; gap: 11px; color: #718084; font-size: 9px; }
 .scroll-hint span { width: 27px; height: 1px; background: var(--teal); }
 .hero-index { position: absolute; right: max(calc((100vw - var(--content)) / 2), 32px); bottom: 32px; color: #718084; font-size: 9px; }
@@ -338,6 +342,28 @@ button { font: inherit; }
 .back-top { color: #8b9b9d; font-size: 8px; }
 .back-top:hover { color: var(--teal); }
 
+.scroll-progress {
+  position: fixed;
+  z-index: 21;
+  bottom: 24px;
+  left: 24px;
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(from -90deg, var(--teal) calc(var(--scroll-progress, 0) * 1%), var(--line) 0);
+  color: var(--teal);
+}
+.scroll-progress::before {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--bg);
+  content: "";
+}
+.scroll-progress span { position: relative; font: 600 12px var(--mono); }
+
 [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1); }
 [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
 .project-card[data-reveal] { transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1), border-color .2s ease; }
@@ -384,7 +410,7 @@ button { font: inherit; }
   .hero-grid { background-size: 48px 48px; }
   .hero-content { width: min(calc(100% - 40px), var(--content)); margin-top: 150px; padding-bottom: 100px; }
   .availability { flex-wrap: wrap; gap: 8px; font-size: 8px; }
-  .hero-intro { margin-top: 56px; font-size: 8px; }
+  .hero-intro { margin-top: 56px; font-size: 17px; }
   .hero h1 { font-size: clamp(49px, 12.5vw, 74px); }
   .hero-description { max-width: 490px; font-size: 13px; }
   .hero-art { top: auto; right: -105px; bottom: 35px; width: 430px; height: 380px; opacity: .43; }
@@ -392,6 +418,7 @@ button { font: inherit; }
   .hero-meta { flex-wrap: wrap; gap: 16px; margin-top: 35px; font-size: 8px; }
   .hero-meta a { gap: 7px; font-size: 14px; }
   .hero-meta a svg { width: 19px; height: 19px; }
+  .scroll-progress { bottom: 18px; left: 18px; width: 48px; height: 48px; }
   .scroll-hint { left: 20px; bottom: 23px; font-size: 8px; }
   .hero-index { right: 20px; bottom: 23px; font-size: 8px; }
   .section-wrap { padding: 85px 0; }

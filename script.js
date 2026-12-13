@@ -68,6 +68,7 @@ if (scrollProgress) {
   let scrollProgressFrame = 0;
 
   const updateScrollProgress = () => {
+    if (window.scrollY > 0) scrollProgress.classList.add("has-scrolled");
     if (scrollProgressFrame) return;
     scrollProgressFrame = window.requestAnimationFrame(() => {
       scrollProgressFrame = 0;

@@ -54,7 +54,7 @@ button { font: inherit; }
 .nav-links > a:not(.nav-cta) { font-family: "Montserrat", sans-serif; font-size: 15px; font-weight: 500; }
 .nav-links a { transition: color .2s; }
 .nav-links a:hover { color: var(--teal); }
-.nav-links .nav-cta { color: var(--text); padding: 11px 15px; border: 1px solid var(--line); border-radius: 3px; }
+.nav-links .nav-cta { color: var(--text); padding: 11px 15px; border: 1px solid var(--line); border-radius: 3px; font-size: 17px; }
 .nav-cta span { margin-left: 12px; color: var(--teal); }
 .theme-toggle {
   display: inline-flex;
@@ -66,7 +66,7 @@ button { font: inherit; }
   background: transparent;
   color: var(--text);
   cursor: pointer;
-  font: 9px var(--mono);
+  font: 14px var(--mono);
   letter-spacing: .1em;
   transition: color .2s, border-color .2s, background-color .2s;
 }
@@ -98,7 +98,7 @@ button { font: inherit; }
   margin: 94px auto 0;
   padding-bottom: 80px;
 }
-.availability, .hero-intro, .hero-meta, .hero-index, .scroll-hint, .section-label, .section-number,
+.availability, .hero-intro, .hero-meta, .section-label, .section-number,
 .experience-date, .company-name, .experience-type, .education-date, .education-mark,
 .capability-index, .skill-group h3, .contact-socials, .footer-inner p, .back-top {
   font-family: var(--mono);
@@ -178,11 +178,6 @@ button { font: inherit; }
 .chip-two { top: 200px; right: -2px; color: var(--teal); animation-delay: -1.7s; }
 .chip-three { bottom: 136px; right: 38px; color: #9eaaff; animation-delay: -3s; }
 .chip-four { bottom: 136px; left: 2px; color: var(--teal); animation-delay: -2.4s; }
-.scroll-hint { position: absolute; bottom: 32px; left: max(calc((100vw - var(--content)) / 2), 32px); display: flex; align-items: center; gap: 11px; color: #718084; font-size: 9px; }
-.scroll-hint span { width: 27px; height: 1px; background: var(--teal); }
-.hero-index { position: absolute; right: max(calc((100vw - var(--content)) / 2), 32px); bottom: 32px; color: #718084; font-size: 9px; }
-.hero-index span { padding: 0 5px; color: var(--teal); }
-
 .section-wrap { position: relative; padding: 125px 0; border-bottom: 1px solid var(--line); }
 .section-aside { display: flex; align-items: center; gap: 14px; color: #8da1a3; }
 .section-number { color: var(--teal); font: 600 13px "Montserrat", sans-serif; letter-spacing: .08em; }
@@ -363,6 +358,38 @@ button { font: inherit; }
   content: "";
 }
 .scroll-progress span { position: relative; font: 600 12px var(--mono); }
+.scroll-progress .scroll-progress-hint {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .18);
+  color: var(--text);
+  font: 10px var(--mono);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s;
+  white-space: nowrap;
+}
+.scroll-progress.has-scrolled .scroll-progress-hint {
+  transform: translate(-50%, 6px);
+  opacity: 0;
+  visibility: hidden;
+}
+.scroll-progress-hint::after {
+  position: absolute;
+  bottom: -5px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+  content: "";
+}
 
 [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1); }
 [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
@@ -419,8 +446,6 @@ button { font: inherit; }
   .hero-meta a { gap: 7px; font-size: 14px; }
   .hero-meta a svg { width: 19px; height: 19px; }
   .scroll-progress { bottom: 18px; left: 18px; width: 48px; height: 48px; }
-  .scroll-hint { left: 20px; bottom: 23px; font-size: 8px; }
-  .hero-index { right: 20px; bottom: 23px; font-size: 8px; }
   .section-wrap { padding: 85px 0; }
   .about-layout { grid-template-columns: 1fr; gap: 34px; }
   .about-content { grid-template-columns: 1fr; gap: 24px; margin-top: 25px; }
@@ -499,8 +524,6 @@ button { font: inherit; }
 :root[data-theme="light"] .button-primary:hover { background: #0c8d7b; }
 :root[data-theme="light"] .button-secondary { border-color: rgba(21, 43, 47, .24); }
 :root[data-theme="light"] .hero-meta { color: #5a6b70; }
-:root[data-theme="light"] .scroll-hint,
-:root[data-theme="light"] .hero-index { color: #6b7b7f; }
 :root[data-theme="light"] .orbital { border-color: rgba(8, 124, 109, .42); border-width: 1.5px; }
 :root[data-theme="light"] .orbital-two { border-color: rgba(65, 104, 201, .4); }
 :root[data-theme="light"] .orbital-three { border-color: rgba(8, 124, 109, .34); }

@@ -118,6 +118,20 @@ button { font: inherit; }
   line-height: 1.03;
   letter-spacing: -.065em;
 }
+.hero-greeting {
+  display: inline-block;
+  font-family: var(--display);
+  font-size: .62em;
+  font-weight: 600;
+  letter-spacing: .035em;
+  transform-origin: left center;
+  transition: color .25s ease, text-shadow .25s ease, transform .25s ease;
+}
+.hero-greeting:hover {
+  color: var(--teal);
+  text-shadow: 0 0 22px rgba(92, 228, 197, .2);
+  transform: translateY(-3px);
+}
 .gradient-text {
   color: var(--teal);
   background: linear-gradient(105deg, #72f2cc 4%, #75bddf 52%, #8ba2ff 98%);
@@ -130,7 +144,8 @@ button { font: inherit; }
   font-weight: 400;
   letter-spacing: 0;
 }
-.hero .gradient-text { font-size: 1.08em; }
+.hero .gradient-text { font-size: .94em; }
+.hero-name-final { font-family: "Pacifico", cursive; }
 .hero-description { max-width: 525px; margin: 25px 0 0; color: #9cabad; font-size: 15px; line-height: 1.85; }
 .hero-description strong { color: var(--text); font-weight: 600; }
 .hero-skills { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; max-width: 525px; margin: 14px 0 0; font-size: 14px; line-height: 1.6; }

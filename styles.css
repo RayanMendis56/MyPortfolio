@@ -267,7 +267,7 @@ button { font: inherit; }
 .capabilities { overflow: hidden; }
 .capabilities .section-heading { align-items: end; }
 .capabilities .section-heading h2 { max-width: 640px; margin-left: auto; font-size: clamp(38px, 5.4vw, 64px); line-height: 1.12; }
-.capability-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.capability-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .capability-card { position: relative; min-height: 300px; padding: 26px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(145deg, rgba(19,31,37,.9), rgba(13,20,24,.5)); transition: transform .3s ease, border-color .3s ease; }
 .capability-card:hover { transform: translateY(-6px); border-color: rgba(92,228,197,.35); }
 .capability-index { color: #75878a; font-size: 9px; }

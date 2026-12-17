@@ -578,6 +578,7 @@ button { font: inherit; }
 :root[data-theme="light"] .capability-index,
 :root[data-theme="light"] .skill-group h3 { color: #5c7074; }
 :root[data-theme="light"] .skill-list span { border-color: rgba(21,43,47,.16); color: #30464b; }
+:root[data-theme="light"] .skill-list span:hover { border-color: rgba(8,124,109,.55); color: #087c6d; background: rgba(8,124,109,.055); }
 :root[data-theme="light"] .soft-skill-card { background: rgba(255,255,255,.55); }
 :root[data-theme="light"] .soft-skill-card:hover { background: #fff; }
 :root[data-theme="light"] .experience,

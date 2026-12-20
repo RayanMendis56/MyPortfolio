@@ -1,10 +1,11 @@
 import * as THREE from "three";
 
 const canvas = document.querySelector("#hero-canvas");
-const host = document.querySelector(".hero-art");
+const host = document.querySelector(".hero");
+const artHost = document.querySelector(".hero-art");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-if (canvas && host && window.WebGLRenderingContext) {
+if (canvas && host && artHost && window.WebGLRenderingContext) {
   try {
     const renderer = new THREE.WebGLRenderer({
       canvas,
@@ -81,16 +82,7 @@ if (canvas && host && window.WebGLRenderingContext) {
       nodes.push(node);
     });
 
-    const particlePositions = new Float32Array(660);
-    for (let index = 0; index < particlePositions.length; index += 3) {
-      const radius = 2.05 + Math.random() * 1.25;
-      const theta = Math.random() * Math.PI * 2;
-      const vertical = Math.random() * 2 - 1;
-      const horizontal = Math.sqrt(1 - vertical * vertical);
-      particlePositions[index] = radius * horizontal * Math.cos(theta);
-      particlePositions[index + 1] = radius * vertical;
-      particlePositions[index + 2] = radius * horizontal * Math.sin(theta);
-    }
+    const particlePositions = new Float32Array(1260);
     const particleGeometry = new THREE.BufferGeometry();
     particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
     const particles = new THREE.Points(
@@ -99,7 +91,7 @@ if (canvas && host && window.WebGLRenderingContext) {
         color: 0xb3f4ed,
         size: 0.022,
         transparent: true,
-        opacity: 0.78,
+        opacity: 0.68,
         sizeAttenuation: true,
       }),
     );
@@ -133,10 +125,24 @@ if (canvas && host && window.WebGLRenderingContext) {
 
     function resize() {
       const { width, height } = host.getBoundingClientRect();
-      if (!width || !height) return;
+      const artBounds = artHost.getBoundingClientRect();
+      if (!width || !height || !artBounds.width || !artBounds.height) return;
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
+      camera.zoom = artBounds.height / height;
       camera.updateProjectionMatrix();
+      const viewHeight = (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z) / camera.zoom;
+      const viewWidth = viewHeight * camera.aspect;
+      const artCenter = (artBounds.left + artBounds.width / 2 - host.getBoundingClientRect().left) / width;
+      sculpture.position.x = (artCenter - 0.5) * viewWidth;
+      keyLight.position.x = sculpture.position.x - 2.2;
+      rimLight.position.x = sculpture.position.x + 2.6;
+      for (let index = 0; index < particlePositions.length; index += 3) {
+        particlePositions[index] = (Math.random() - 0.5) * viewWidth * 0.84;
+        particlePositions[index + 1] = (Math.random() - 0.5) * viewHeight * 0.84;
+        particlePositions[index + 2] = Math.random() * 1.5 - 1;
+      }
+      particleGeometry.attributes.position.needsUpdate = true;
       renderer.render(scene, camera);
     }
 
@@ -162,9 +168,9 @@ if (canvas && host && window.WebGLRenderingContext) {
     }
 
     function handlePointerMove(event) {
-      const bounds = host.getBoundingClientRect();
-      pointer.x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
-      pointer.y = ((event.clientY - bounds.top) / bounds.height) * 2 - 1;
+      const bounds = artHost.getBoundingClientRect();
+      pointer.x = THREE.MathUtils.clamp(((event.clientX - bounds.left) / bounds.width) * 2 - 1, -1, 1);
+      pointer.y = THREE.MathUtils.clamp(((event.clientY - bounds.top) / bounds.height) * 2 - 1, -1, 1);
       targetRotation.set(pointer.x * 0.23, pointer.y * 0.16);
     }
 

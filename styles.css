@@ -173,7 +173,7 @@ button { font: inherit; }
   height: 570px;
   pointer-events: none;
 }
-#hero-canvas { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; }
+#hero-canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
 .orbital { position: absolute; z-index: 1; border: 1px solid rgba(103, 226, 205, .18); border-radius: 50%; }
 .orbital-one { inset: 40px 38px; transform: rotate(-24deg) scaleY(.47); animation: orbit-a 18s linear infinite; }
 .orbital-two { inset: 78px 2px; transform: rotate(38deg) scaleY(.44); border-color: rgba(108, 157, 255, .16); animation: orbit-b 24s linear infinite; }

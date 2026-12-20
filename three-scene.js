@@ -67,21 +67,6 @@ if (canvas && host && artHost && window.WebGLRenderingContext) {
     haloTwo.rotation.set(0.35, 1.18, 0.8);
     sculpture.add(haloTwo);
 
-    const nodeGeometry = new THREE.SphereGeometry(0.055, 12, 12);
-    const nodeMaterial = new THREE.MeshStandardMaterial({
-      color: 0x8fffe4,
-      emissive: 0x2a9f88,
-      emissiveIntensity: 1.1,
-      roughness: 0.25,
-    });
-    const nodes = [];
-    [[-1.6, 0.18, 0.2], [1.32, 0.68, -0.3], [0.55, -1.62, 0.15], [-0.75, 1.48, -0.35]].forEach((position) => {
-      const node = new THREE.Mesh(nodeGeometry, nodeMaterial);
-      node.position.set(...position);
-      sculpture.add(node);
-      nodes.push(node);
-    });
-
     const particlePositions = new Float32Array(1260);
     const particleGeometry = new THREE.BufferGeometry();
     particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
@@ -111,9 +96,6 @@ if (canvas && host && artHost && window.WebGLRenderingContext) {
       haloOneMaterial.opacity = isLight ? 0.74 : 0.62;
       haloTwoMaterial.color.setHex(isLight ? 0x4168c9 : 0x7897ff);
       haloTwoMaterial.opacity = isLight ? 0.6 : 0.42;
-      nodeMaterial.color.setHex(isLight ? 0x087c6d : 0x8fffe4);
-      nodeMaterial.emissive.setHex(isLight ? 0x174e43 : 0x2a9f88);
-      nodeMaterial.emissiveIntensity = isLight ? 0.65 : 1.1;
       particleMaterial.color.setHex(isLight ? 0x164f68 : 0xb3f4ed);
       particleMaterial.size = isLight ? 0.032 : 0.022;
       particleMaterial.opacity = isLight ? 1 : 0.78;
@@ -157,9 +139,6 @@ if (canvas && host && artHost && window.WebGLRenderingContext) {
         haloOne.rotation.z = seconds * 0.08;
         haloTwo.rotation.x = 0.35 + Math.sin(seconds * 0.12) * 0.12;
         particles.rotation.y = seconds * 0.018;
-        nodes.forEach((node, index) => {
-          node.scale.setScalar(0.85 + (Math.sin(seconds * 1.4 + index) + 1) * 0.16);
-        });
       }
       renderer.render(scene, camera);
       if (!reducedMotion && !document.hidden) {

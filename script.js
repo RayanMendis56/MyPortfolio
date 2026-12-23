@@ -15,6 +15,39 @@ navLinks?.querySelectorAll("a").forEach((link) => {
   });
 });
 
+const header = document.querySelector(".site-header");
+const pageSections = Array.from(document.querySelectorAll("main > section[id]"));
+const sectionLinks = Array.from(document.querySelectorAll('.site-header a[href^="#"]'))
+  .map((link) => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+  .filter(({ section }) => section);
+let activeNavigationFrame = 0;
+
+function updateActiveNavigation() {
+  activeNavigationFrame = 0;
+  const activationPoint = window.scrollY + (header?.offsetHeight ?? 0) + 1;
+  let activeSection = pageSections[0];
+
+  for (const section of pageSections) {
+    if (section.getBoundingClientRect().top + window.scrollY > activationPoint) break;
+    activeSection = section;
+  }
+
+  const activeSectionId = activeSection?.id === "capabilities" ? "skills" : activeSection?.id;
+  sectionLinks.forEach(({ link, section }) => {
+    if (section.id === activeSectionId) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+function scheduleActiveNavigationUpdate() {
+  if (activeNavigationFrame) return;
+  activeNavigationFrame = window.requestAnimationFrame(updateActiveNavigation);
+}
+
+window.addEventListener("scroll", scheduleActiveNavigationUpdate, { passive: true });
+window.addEventListener("resize", scheduleActiveNavigationUpdate);
+scheduleActiveNavigationUpdate();
+
 const year = document.querySelector("#year");
 if (year) year.textContent = new Date().getFullYear();
 

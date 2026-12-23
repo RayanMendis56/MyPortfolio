@@ -160,6 +160,13 @@ button { font: inherit; }
 }
 .hero .gradient-text { font-size: .94em; }
 .hero-name-final { font-family: "Pacifico", cursive; }
+.hero h1 .gradient-text {
+  display: inline-block;
+  clip-path: inset(0 100% 0 0);
+}
+.hero h1.is-visible .gradient-text {
+  animation: hero-name-in .42s steps(12, end) forwards;
+}
 .hero-description { max-width: 525px; margin: 25px 0 0; color: #9cabad; font-size: 16px; line-height: 1.85; }
 .hero-description strong { color: var(--text); font-weight: 600; }
 .hero-skills { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; max-width: 525px; margin: 14px 0 0; font-size: 14px; line-height: 1.6; }
@@ -433,6 +440,7 @@ button { font: inherit; }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-11px); } }
 @keyframes orbit-a { to { rotate: 360deg; } }
 @keyframes orbit-b { to { rotate: -360deg; } }
+@keyframes hero-name-in { to { clip-path: inset(0); } }
 
 @media (max-width: 980px) {
   .nav-links { gap: 12px; }
@@ -526,6 +534,7 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   [data-reveal] { opacity: 1; transform: none; }
+  .hero h1 .gradient-text { clip-path: none; animation: none; }
 }
 
 :root[data-theme="light"] {

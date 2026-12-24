@@ -362,13 +362,15 @@ button { font: inherit; }
 .contact-glow { position: absolute; width: 550px; height: 550px; top: -220px; right: 0; border-radius: 50%; background: rgba(71,190,170,.08); filter: blur(100px); pointer-events: none; }
 .contact-layout { position: relative; display: grid; grid-template-columns: 1fr .7fr; gap: 80px; align-items: end; }
 .contact-layout .section-aside { margin-bottom: 42px; }
-.contact h2 { margin: 0; font-size: clamp(50px, 7vw, 84px); font-weight: 500; line-height: 1.02; letter-spacing: -.075em; }
+.contact .section-number { font-size: 16px; }
+.contact .section-label { font-size: 16px; }
+.contact h2 { margin: 0; font-size: clamp(53px, 7vw, 87px); font-weight: 500; line-height: 1.02; letter-spacing: -.075em; }
 .contact-details { padding-bottom: 8px; }
-.contact-details > p { margin: 0 0 25px; color: var(--muted); font-size: 14px; line-height: 1.8; }
-.email-link { display: inline-flex; align-items: center; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid rgba(92,228,197,.45); font-size: clamp(14px, 2vw, 19px); transition: color .2s; }
+.contact-details > p { margin: 0 0 25px; color: var(--muted); font-size: 17px; line-height: 1.8; }
+.email-link { display: inline-flex; align-items: center; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid rgba(92,228,197,.45); font-size: clamp(17px, 2vw, 22px); transition: color .2s; }
 .email-link:hover { color: var(--teal); }
 .email-link span { color: var(--teal); }
-.contact-socials { display: flex; gap: 23px; margin-top: 35px; color: #a5b2b3; font-size: 10px; }
+.contact-socials { display: flex; gap: 23px; margin-top: 35px; color: #a5b2b3; font-size: 13px; }
 .contact-socials a:hover { color: var(--teal); }
 .footer-inner { min-height: 90px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .footer-inner .wordmark { font-size: 16px; }
@@ -525,8 +527,8 @@ button { font: inherit; }
   .contact { padding: 95px 0; }
   .contact-layout { grid-template-columns: 1fr; gap: 38px; }
   .contact-layout .section-aside { margin-bottom: 30px; }
-  .contact h2 { font-size: clamp(52px, 12vw, 75px); }
-  .email-link { font-size: 16px; }
+  .contact h2 { font-size: clamp(55px, 12vw, 78px); }
+  .email-link { font-size: 19px; }
   .footer-inner { min-height: 115px; flex-wrap: wrap; padding: 20px 0; }
   .footer-inner p { order: 3; width: 100%; }
 }

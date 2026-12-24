@@ -114,7 +114,7 @@ button { font: inherit; }
 }
 .availability, .hero-intro, .hero-meta, .section-label, .section-number,
 .experience-date, .company-name, .experience-type, .education-date, .education-mark,
-.capability-index, .skill-group h3, .contact-socials, .footer-inner p, .back-top {
+.capability-index, .skill-group h3, .contact-socials, .footer-inner p {
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: .12em;
@@ -372,12 +372,9 @@ button { font: inherit; }
 .email-link span { color: var(--teal); }
 .contact-socials { display: flex; gap: 23px; margin-top: 35px; color: #a5b2b3; font-size: 13px; }
 .contact-socials a:hover { color: var(--teal); }
-.footer-inner { min-height: 90px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.footer-inner .wordmark { font-size: 16px; }
-.footer-inner p { margin: 0; color: #6f7e81; font-size: 8px; }
-.footer-divider { padding: 0 7px; color: var(--teal); }
-.back-top { color: #8b9b9d; font-size: 8px; }
-.back-top:hover { color: var(--teal); }
+.footer-inner { position: relative; min-height: 90px; display: grid; place-items: center; }
+.footer-inner .wordmark { position: absolute; left: 0; font-size: 16px; }
+.footer-inner p { margin: 0; color: #6f7e81; font-size: 14px; text-align: center; }
 
 .scroll-progress {
   position: fixed;
@@ -529,8 +526,7 @@ button { font: inherit; }
   .contact-layout .section-aside { margin-bottom: 30px; }
   .contact h2 { font-size: clamp(55px, 12vw, 78px); }
   .email-link { font-size: 19px; }
-  .footer-inner { min-height: 115px; flex-wrap: wrap; padding: 20px 0; }
-  .footer-inner p { order: 3; width: 100%; }
+  .footer-inner { min-height: 115px; padding: 20px 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -621,8 +617,7 @@ button { font: inherit; }
 :root[data-theme="light"] .credential-arrow { color: #5e7377; }
 :root[data-theme="light"] .contact-glow { background: rgba(71,190,170,.13); }
 :root[data-theme="light"] .contact-socials { color: #4d6267; }
-:root[data-theme="light"] .footer-inner p,
-:root[data-theme="light"] .back-top { color: #52676b; }
+:root[data-theme="light"] .footer-inner p { color: #52676b; }
 :root[data-theme="light"] #hero-canvas { filter: contrast(1.12) saturate(.88); }
 
 @media (max-width: 700px) {

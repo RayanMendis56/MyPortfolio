@@ -277,6 +277,7 @@ button { font: inherit; }
 .education-list { border-top: 1px solid var(--line); }
 .education-item { position: relative; z-index: 0; display: grid; grid-template-columns: 220px 1fr 100px; gap: 30px; align-items: center; min-height: 118px; border-bottom: 1px solid var(--line); transition: transform .25s ease, background .25s ease, box-shadow .25s ease; transform-origin: center; }
 .education-item:hover { z-index: 2; transform: scale(1.035); background: rgba(92,228,197,.025); box-shadow: 0 10px 28px rgba(0,0,0,.12); }
+.education-item[data-reveal].is-visible:hover { z-index: 2; transform: scale(1.035); background: rgba(92,228,197,.025); box-shadow: 0 10px 28px rgba(0,0,0,.12); }
 .education-item::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 3px; background: #087c6d; transform: scaleY(0); transform-origin: center; transition: transform .25s ease; }
 .education-item:hover::before { transform: scaleY(1); }
 .education-date { padding-left: 12px; color: #869799; font-size: 10px; }
